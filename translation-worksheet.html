@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translation Worksheet Tool</title>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#172033;--muted:#5b6475;--line:#dbe3ee;--brand:#284b8f;--brand2:#eef4ff;--good:#117a45;--warn:#8a5a00;--shadow:0 10px 30px rgba(31,45,61,.08);--radius:18px}*{box-sizing:border-box}html{font-size:16px}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Noto Sans,Arial,"Noto Sans Devanagari",sans-serif;line-height:1.5}.wrap{max-width:1120px;margin:auto;padding:18px}header.hero{background:linear-gradient(135deg,#fff,var(--brand2));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:14px 0 18px}h1{font-size:clamp(1.55rem,3vw,2.25rem);margin:.1rem 0 .4rem}p.lead{margin:.2rem 0 0;color:var(--muted)}.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-6{grid-column:span 6}.col-8{grid-column:span 8}.col-12{grid-column:span 12}label{display:block;font-weight:700;margin:0 0 6px;color:#26364f}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit}input:focus,select:focus,textarea:focus{outline:3px solid rgba(40,75,143,.15);border-color:var(--brand)}button{appearance:none;border:1px solid var(--brand);background:var(--brand);color:white;border-radius:999px;padding:10px 15px;font-weight:750;cursor:pointer;font:inherit}button.secondary{background:#fff;color:var(--brand)}button.ghost{background:transparent;color:var(--brand);border-color:transparent}button:disabled{opacity:.55;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.meta{color:var(--muted);font-size:.94rem}.sentence{font-size:clamp(1.35rem,4.5vw,2.3rem);line-height:1.65;font-weight:750;margin:8px 0 4px}.iast{font-size:clamp(1.05rem,2.5vw,1.35rem);color:#334766}.translation{display:grid;gap:10px;margin-top:12px}.translation div,.answer-line{background:#fbfdff;border:1px solid var(--line);border-radius:14px;padding:12px}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--brand2);color:var(--brand);padding:5px 9px;font-weight:750;font-size:.85rem}.list{display:grid;gap:10px}.list-item{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}.small{font-size:.88rem;color:var(--muted)}.hide{display:none!important}.toolbar{position:sticky;top:0;z-index:3;background:rgba(248,250,252,.92);backdrop-filter:blur(8px);padding:8px 0}.footer{color:var(--muted);font-size:.9rem;text-align:center;padding:20px}.pill-row{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:center;gap:8px;padding:8px 0}.check input{width:auto}ol.questions{padding-left:1.5rem}ol.questions li{margin:0 0 14px;padding-left:3px}.worksheet-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}.q-text{font-size:1.15rem;font-weight:650}.answer-key{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}.notice{border-left:4px solid var(--brand);background:var(--brand2);padding:12px;border-radius:12px;color:#203456}@media(max-width:760px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.col-3,.col-4,.col-6,.col-8,.col-12{grid-column:1}.actions button{width:100%}.panel,.card,header.hero{padding:14px;border-radius:15px}.toolbar{position:static}.sentence{word-break:break-word}}@media print{body{background:#fff}.no-print,header.hero,.panel.controls,.footer{display:none!important}.wrap{max-width:none;padding:0}.worksheet-box,.card{box-shadow:none;border:none}.answer-key.hidden-print{display:none!important}button{display:none}.q-text{font-size:13pt}h1,h2{color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero no-print">
+  <span class="badge">Worksheet Tool</span>
+  <h1>Translation Worksheet Generator</h1>
+  <p class="lead">Generate printable translation worksheets from the Sanskrit sentence database. Database: <strong>1,745 sentences</strong>.</p>
+</header>
+
+<section class="panel controls no-print">
+  <div class="grid">
+    <div class="col-4"><label for="direction">Translation direction</label><select id="direction"><option value="sanskrit-english">Sanskrit → English</option><option value="english-sanskrit">English → Sanskrit</option><option value="sanskrit-hindi">Sanskrit → Hindi</option><option value="hindi-sanskrit">Hindi → Sanskrit</option><option value="sanskrit-iast">Sanskrit → IAST</option><option value="iast-sanskrit">IAST → Sanskrit</option></select></div>
+    <div class="col-3"><label for="count">Questions</label><select id="count"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option><option>50</option></select></div>
+    <div class="col-3"><label for="mode">Selection</label><select id="mode"><option value="random" selected>Random</option><option value="sequential">Sequential</option></select></div>
+    <div class="col-2"><label for="startId">Start ID</label><input id="startId" type="number" min="1" max="1745" value="1"></div>
+    <div class="col-8"><label for="filter">Optional search/filter</label><input id="filter" placeholder="Use only sentences matching a word in any language..."></div>
+    <div class="col-4"><label for="title">Worksheet title</label><input id="title" value="Translation Practice"></div>
+    <div class="col-12 pill-row">
+      <label class="check"><input type="checkbox" id="includeIds" checked> Include sentence IDs</label>
+      <label class="check"><input type="checkbox" id="includeWordBank"> Include word bank line</label>
+      <label class="check"><input type="checkbox" id="showAnswers" checked> Show answer key</label>
+    </div>
+    <div class="col-12 actions">
+      <button id="generateBtn">Generate worksheet</button>
+      <button id="printBtn" class="secondary">Print / Save PDF</button>
+      <button id="copyBtn" class="ghost">Copy worksheet text</button>
+    </div>
+  </div>
+</section>
+
+<section class="notice no-print" id="status">Choose options and generate a worksheet.</section>
+
+<main class="worksheet-box" id="worksheet">
+  <h1 id="workTitle">Translation Practice</h1>
+  <p id="instructions" class="meta"></p>
+  <ol class="questions" id="questions"></ol>
+  <section class="answer-key" id="answerKey"><h2>Answer Key</h2><ol id="answers"></ol></section>
+</main>
+<p class="footer no-print">Tip: Print to PDF, or embed this GitHub Pages file in Google Sites.</p>
+</div>
+<script src="sentences-data.js"></script>
+<script>
+(function(){
+ const data=window.SENTENCES||[]; let selected=[]; const $=id=>document.getElementById(id);
+ const labels={sanskrit:'Sanskrit',iast:'IAST',english:'English',hindi:'Hindi'};
+ function norm(s){return (s||'').toString().toLowerCase().normalize('NFC')}
+ function escapeHtml(str){return (str||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+ function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]} return arr;}
+ function getPool(){ const q=norm($('filter').value.trim()); return q?data.filter(s=>norm(`${s.id} ${s.sanskrit} ${s.iast} ${s.english} ${s.hindi}`).includes(q)):data.slice(); }
+ function choose(pool,count){ if($('mode').value==='random') return shuffle(pool.slice()).slice(0,count); const start=+$('startId').value||1; const pos=Math.max(0,pool.findIndex(s=>s.id>=start)); return pool.slice(pos,pos+count); }
+ function directionParts(){ const [from,to]=$('direction').value.split('-'); return {from,to}; }
+ function generate(){
+   const pool=getPool(); const count=+$('count').value; selected=choose(pool,count); const {from,to}=directionParts();
+   $('workTitle').textContent=$('title').value.trim()||'Translation Practice';
+   $('instructions').textContent=`Translate from ${labels[from]} to ${labels[to]}. Total questions: ${selected.length}.`;
+   $('questions').innerHTML=selected.map((s,i)=>`<li><div class="q-text">${$('includeIds').checked?'<span class="small">#'+s.id+'</span> ':''}${escapeHtml(s[from])}</div>${$('includeWordBank').checked?'<div class="small">Word bank / notes: ________________________________</div>':''}</li>`).join('');
+   $('answers').innerHTML=selected.map((s,i)=>`<li><span class="answer-line">${escapeHtml(s[to])}</span></li>`).join('');
+   $('answerKey').classList.toggle('hide', !$('showAnswers').checked);
+   $('status').textContent=`Generated ${selected.length} question(s) from ${pool.length} available matching sentence(s).`;
+ }
+ function worksheetText(){
+   const {from,to}=directionParts();
+   const nl = String.fromCharCode(10);
+   let t = ($('title').value.trim() || 'Translation Practice') + nl;
+   t += `Translate from ${labels[from]} to ${labels[to]}.` + nl + nl;
+   selected.forEach((s,i)=>{
+     t += `${i+1}. ${$('includeIds').checked ? '#'+s.id+' ' : ''}${s[from]}` + nl;
+   });
+   if($('showAnswers').checked){
+     t += nl + 'Answer Key' + nl;
+     selected.forEach((s,i)=>{ t += `${i+1}. ${s[to]}` + nl; });
+   }
+   return t;
+ }
+ $('generateBtn').addEventListener('click', generate); $('printBtn').addEventListener('click', ()=>window.print()); $('showAnswers').addEventListener('change', ()=>$('answerKey').classList.toggle('hide', !$('showAnswers').checked));
+ $('copyBtn').addEventListener('click', async ()=>{ const text=worksheetText(); try{await navigator.clipboard.writeText(text); $('copyBtn').textContent='Copied!'; setTimeout(()=>$('copyBtn').textContent='Copy worksheet text',1200)}catch(e){alert(text)} });
+ generate();
+})();
+</script>
+</body>
+</html>

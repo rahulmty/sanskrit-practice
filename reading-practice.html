@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanskrit Reading Practice</title>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#172033;--muted:#5b6475;--line:#dbe3ee;--brand:#284b8f;--brand2:#eef4ff;--good:#117a45;--warn:#8a5a00;--shadow:0 10px 30px rgba(31,45,61,.08);--radius:18px}*{box-sizing:border-box}html{font-size:16px}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Noto Sans,Arial,"Noto Sans Devanagari",sans-serif;line-height:1.5}.wrap{max-width:1120px;margin:auto;padding:18px}header.hero{background:linear-gradient(135deg,#fff,var(--brand2));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:14px 0 18px}h1{font-size:clamp(1.55rem,3vw,2.25rem);margin:.1rem 0 .4rem}p.lead{margin:.2rem 0 0;color:var(--muted)}.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-6{grid-column:span 6}.col-8{grid-column:span 8}.col-12{grid-column:span 12}label{display:block;font-weight:700;margin:0 0 6px;color:#26364f}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit}input:focus,select:focus,textarea:focus{outline:3px solid rgba(40,75,143,.15);border-color:var(--brand)}button{appearance:none;border:1px solid var(--brand);background:var(--brand);color:white;border-radius:999px;padding:10px 15px;font-weight:750;cursor:pointer;font:inherit}button.secondary{background:#fff;color:var(--brand)}button.ghost{background:transparent;color:var(--brand);border-color:transparent}button:disabled{opacity:.55;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.meta{color:var(--muted);font-size:.94rem}.sentence{font-size:clamp(1.35rem,4.5vw,2.3rem);line-height:1.65;font-weight:750;margin:8px 0 4px}.iast{font-size:clamp(1.05rem,2.5vw,1.35rem);color:#334766}.translation{display:grid;gap:10px;margin-top:12px}.translation div,.answer-line{background:#fbfdff;border:1px solid var(--line);border-radius:14px;padding:12px}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--brand2);color:var(--brand);padding:5px 9px;font-weight:750;font-size:.85rem}.list{display:grid;gap:10px}.list-item{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}.small{font-size:.88rem;color:var(--muted)}.hide{display:none!important}.toolbar{position:sticky;top:0;z-index:3;background:rgba(248,250,252,.92);backdrop-filter:blur(8px);padding:8px 0}.footer{color:var(--muted);font-size:.9rem;text-align:center;padding:20px}.pill-row{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:center;gap:8px;padding:8px 0}.check input{width:auto}ol.questions{padding-left:1.5rem}ol.questions li{margin:0 0 14px;padding-left:3px}.worksheet-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}.q-text{font-size:1.15rem;font-weight:650}.answer-key{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}.notice{border-left:4px solid var(--brand);background:var(--brand2);padding:12px;border-radius:12px;color:#203456}@media(max-width:760px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.col-3,.col-4,.col-6,.col-8,.col-12{grid-column:1}.actions button{width:100%}.panel,.card,header.hero{padding:14px;border-radius:15px}.toolbar{position:static}.sentence{word-break:break-word}}@media print{body{background:#fff}.no-print,header.hero,.panel.controls,.footer{display:none!important}.wrap{max-width:none;padding:0}.worksheet-box,.card{box-shadow:none;border:none}.answer-key.hidden-print{display:none!important}button{display:none}.q-text{font-size:13pt}h1,h2{color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="badge">Reading Practice</span>
+  <h1>Sanskrit Sentence Reading Practice</h1>
+  <p class="lead">Practise Sanskrit sentences with optional IAST, English, and Hindi support. Database: <strong>1,745 sentences</strong>.</p>
+</header>
+
+<section class="panel controls no-print">
+  <div class="grid">
+    <div class="col-8"><label for="search">Search any language</label><input id="search" placeholder="Search Sanskrit, IAST, English, or Hindi..."></div>
+    <div class="col-4"><label for="jump">Jump to sentence ID</label><input id="jump" type="number" min="1" max="1745" placeholder="1–1745"></div>
+    <div class="col-12 pill-row">
+      <label class="check"><input type="checkbox" id="showIast" checked> Show IAST</label>
+      <label class="check"><input type="checkbox" id="showEnglish" checked> Show English</label>
+      <label class="check"><input type="checkbox" id="showHindi" checked> Show Hindi</label>
+      <label class="check"><input type="checkbox" id="practiceMode"> Practice mode: hide answers first</label>
+    </div>
+    <div class="col-12 actions">
+      <button id="prevBtn" class="secondary">Previous</button>
+      <button id="nextBtn">Next</button>
+      <button id="randomBtn" class="secondary">Random</button>
+      <button id="revealBtn" class="secondary">Reveal answers</button>
+      <button id="copyBtn" class="ghost">Copy current sentence</button>
+    </div>
+  </div>
+</section>
+
+<main class="card" aria-live="polite">
+  <div class="meta" id="counter">Loading...</div>
+  <div class="sentence" id="sanskritText"></div>
+  <div class="iast" id="iastText"></div>
+  <div class="translation" id="translations">
+    <div id="englishText"></div>
+    <div id="hindiText"></div>
+  </div>
+</main>
+
+<section class="panel no-print">
+  <div class="actions"><button id="toggleResults" class="secondary">Show matching list</button><span class="meta" id="resultInfo"></span></div>
+  <div id="results" class="list hide"></div>
+</section>
+
+<p class="footer">Tip: Use this page as a GitHub Pages URL embedded in Google Sites.</p>
+</div>
+<script src="sentences-data.js"></script>
+<script>
+(function(){
+  const data = window.SENTENCES || [];
+  let filtered = data.slice();
+  let index = 0;
+  let answersRevealed = true;
+  const $ = id => document.getElementById(id);
+  const els = {search:$('search'), jump:$('jump'), showIast:$('showIast'), showEnglish:$('showEnglish'), showHindi:$('showHindi'), practiceMode:$('practiceMode'), prevBtn:$('prevBtn'), nextBtn:$('nextBtn'), randomBtn:$('randomBtn'), revealBtn:$('revealBtn'), copyBtn:$('copyBtn'), counter:$('counter'), sanskritText:$('sanskritText'), iastText:$('iastText'), translations:$('translations'), englishText:$('englishText'), hindiText:$('hindiText'), resultInfo:$('resultInfo'), results:$('results'), toggleResults:$('toggleResults')};
+  function norm(s){return (s||'').toString().toLowerCase().normalize('NFC')}
+  function current(){ return filtered[index] || data[0]; }
+  function applyPracticeMode(){ answersRevealed = !els.practiceMode.checked; els.revealBtn.disabled = answersRevealed; }
+  function render(){
+    const s = current(); if(!s) return;
+    els.counter.textContent = `Sentence ${s.id} • showing ${index+1} of ${filtered.length} match(es)`;
+    els.sanskritText.textContent = s.sanskrit;
+    els.iastText.textContent = s.iast;
+    els.englishText.innerHTML = '<strong>English:</strong> ' + escapeHtml(s.english);
+    els.hindiText.innerHTML = '<strong>Hindi:</strong> ' + escapeHtml(s.hindi);
+    els.iastText.classList.toggle('hide', !els.showIast.checked || !answersRevealed && els.practiceMode.checked);
+    els.englishText.classList.toggle('hide', !els.showEnglish.checked || !answersRevealed);
+    els.hindiText.classList.toggle('hide', !els.showHindi.checked || !answersRevealed);
+    els.prevBtn.disabled = filtered.length < 2;
+    els.nextBtn.disabled = filtered.length < 2;
+    els.resultInfo.textContent = `${filtered.length} sentence(s) available`;
+    if(!els.results.classList.contains('hide')) renderList();
+  }
+  function escapeHtml(str){return (str||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+  function filter(){
+    const q = norm(els.search.value.trim());
+    filtered = q ? data.filter(s => norm(`${s.id} ${s.sanskrit} ${s.iast} ${s.english} ${s.hindi}`).includes(q)) : data.slice();
+    index = 0; applyPracticeMode(); render();
+  }
+  function renderList(){
+    const sample = filtered.slice(0, 80);
+    els.results.innerHTML = sample.map((s,i)=>`<button class="list-item" style="text-align:left;border-radius:14px;background:white;color:inherit" data-id="${s.id}"><strong>${s.id}.</strong> ${escapeHtml(s.sanskrit)}<br><span class="small">${escapeHtml(s.iast)} • ${escapeHtml(s.english)} • ${escapeHtml(s.hindi)}</span></button>`).join('') + (filtered.length>80?'<p class="small">Showing first 80 matches. Refine search to narrow results.</p>':'');
+  }
+  els.search.addEventListener('input', filter);
+  els.jump.addEventListener('change', ()=>{ const id = parseInt(els.jump.value,10); const pos = filtered.findIndex(s=>s.id===id); if(pos>=0){ index=pos; applyPracticeMode(); render(); } else { const real=data.findIndex(s=>s.id===id); if(real>=0){ filtered=data.slice(); els.search.value=''; index=real; applyPracticeMode(); render(); } } });
+  ['showIast','showEnglish','showHindi'].forEach(id=>els[id].addEventListener('change', render));
+  els.practiceMode.addEventListener('change', ()=>{applyPracticeMode(); render();});
+  els.revealBtn.addEventListener('click', ()=>{answersRevealed=true; els.revealBtn.disabled=true; render();});
+  els.prevBtn.addEventListener('click', ()=>{index=(index-1+filtered.length)%filtered.length; applyPracticeMode(); render();});
+  els.nextBtn.addEventListener('click', ()=>{index=(index+1)%filtered.length; applyPracticeMode(); render();});
+  els.randomBtn.addEventListener('click', ()=>{index=Math.floor(Math.random()*filtered.length); applyPracticeMode(); render();});
+  els.copyBtn.addEventListener('click', async ()=>{ const s=current(); const text=`Sanskrit: ${s.sanskrit}
+IAST: ${s.iast}
+English: ${s.english}
+Hindi: ${s.hindi}`; try{await navigator.clipboard.writeText(text); els.copyBtn.textContent='Copied!'; setTimeout(()=>els.copyBtn.textContent='Copy current sentence',1200)}catch(e){alert(text)} });
+  els.toggleResults.addEventListener('click', ()=>{els.results.classList.toggle('hide'); els.toggleResults.textContent=els.results.classList.contains('hide')?'Show matching list':'Hide matching list'; renderList();});
+  els.results.addEventListener('click', e=>{ const item=e.target.closest('[data-id]'); if(!item) return; const id=+item.dataset.id; const pos=filtered.findIndex(s=>s.id===id); if(pos>=0){index=pos; applyPracticeMode(); render(); window.scrollTo({top:0,behavior:'smooth'});} });
+  applyPracticeMode(); render();
+})();
+</script>
+</body>
+</html>
